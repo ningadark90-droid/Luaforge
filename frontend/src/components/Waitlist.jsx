@@ -1,32 +1,54 @@
 import React, { useState } from "react";
+import axios from "axios";
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
+
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
 const Waitlist = () => {
   const [email, setEmail] = useState("");
-  const [state, setState] = useState("idle"); // idle | success | error
+  const [state, setState] = useState("idle"); // idle | submitting | success | error
+  const [message, setMessage] = useState("");
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const clean = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) {
       setState("error");
+      setMessage("Please enter a valid email.");
       return;
     }
-    // No backend — this is a static roadmap. Persist to localStorage for now.
+
+    setState("submitting");
     try {
-      const existing = JSON.parse(
-        localStorage.getItem("luaforge_waitlist") || "[]",
+      const { data } = await axios.post(`${API}/waitlist`, { email: clean });
+      // Keep a local echo too — nice-to-have for repeat visitors.
+      try {
+        const existing = JSON.parse(
+          localStorage.getItem("luaforge_waitlist") || "[]",
+        );
+        existing.push({ email: clean, at: new Date().toISOString() });
+        localStorage.setItem("luaforge_waitlist", JSON.stringify(existing));
+      } catch (storageErr) {
+        console.error("Waitlist localStorage persistence failed:", storageErr);
+      }
+      setMessage(
+        data.already_registered
+          ? "You're already on the list. We'll be in touch."
+          : "You're on the list. See you in the editor.",
       );
-      existing.push({ email, at: new Date().toISOString() });
-      localStorage.setItem("luaforge_waitlist", JSON.stringify(existing));
+      setState("success");
     } catch (error) {
-      // localStorage can throw (quota exceeded, disabled cookies, private mode).
-      // Log the failure so it's debuggable, but still surface success below since
-      // the signup intent is what matters for this static roadmap.
-      console.error("Waitlist localStorage persistence failed:", error);
+      console.error("Waitlist submit failed:", error);
+      setMessage(
+        error?.response?.data?.detail ||
+          "Something went wrong. Please try again in a moment.",
+      );
+      setState("error");
     }
-    setState("success");
   };
+
+  const submitting = state === "submitting";
 
   return (
     <section
@@ -60,19 +82,33 @@ const Waitlist = () => {
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
-                if (state === "error") setState("idle");
+                if (state === "error") {
+                  setState("idle");
+                  setMessage("");
+                }
               }}
               placeholder="you@makinggames.com"
+              disabled={submitting}
               data-testid="waitlist-email-input"
-              className="flex-1 bg-transparent border border-white/15 text-white placeholder-white/30 px-4 py-3 font-mono text-sm focus:border-[#007AFF] transition-colors"
+              className="flex-1 bg-transparent border border-white/15 text-white placeholder-white/30 px-4 py-3 font-mono text-sm focus:border-[#007AFF] transition-colors disabled:opacity-60"
             />
             <button
               type="submit"
+              disabled={submitting}
               data-testid="waitlist-submit-button"
-              className="group inline-flex items-center justify-center gap-2 bg-white text-black px-6 py-3 font-mono text-xs uppercase tracking-widest hover:bg-white/80 transition-colors"
+              className="group inline-flex items-center justify-center gap-2 bg-white text-black px-6 py-3 font-mono text-xs uppercase tracking-widest hover:bg-white/80 transition-colors disabled:opacity-60"
             >
-              Join Waitlist
-              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              {submitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Sending
+                </>
+              ) : (
+                <>
+                  Join Waitlist
+                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </>
+              )}
             </button>
           </form>
         ) : (
@@ -81,7 +117,7 @@ const Waitlist = () => {
             className="mt-10 inline-flex items-center gap-3 border border-emerald-400/40 bg-emerald-400/5 px-6 py-3 font-mono text-sm text-emerald-300"
           >
             <CheckCircle2 className="w-4 h-4" />
-            You&apos;re on the list. See you in the editor.
+            {message || "You're on the list. See you in the editor."}
           </div>
         )}
 
@@ -90,7 +126,7 @@ const Waitlist = () => {
             data-testid="waitlist-error"
             className="mt-3 font-mono text-xs text-[#FF3B30]"
           >
-            Please enter a valid email.
+            {message || "Please enter a valid email."}
           </div>
         )}
 

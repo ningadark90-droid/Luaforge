@@ -36,12 +36,17 @@ A single-page, scroll-driven, dark-theme roadmap site for **LuaForge** — a no-
 - **Footer** (big outline wordmark, 4-column links, live build indicator)
 
 ## What's Been Implemented (2026-01)
-- ✅ Full static roadmap site — all 5 phases, 8 pillars, mission, waitlist, footer
-- ✅ Scroll-driven vertical progress line (framer-motion)
-- ✅ Animated phase entrance + progress bars
-- ✅ Waitlist form with validation + success state (localStorage)
-- ✅ Data-testids on every interactive element
-- ✅ Verified with 6 viewport screenshots + waitlist submit E2E
+- ✅ Full static roadmap site — 6 phases (Foundation → Editor → Private Testing → Public Testing → Steam Beta → 1.0), 8 pillars, mission, footer
+- ✅ Scroll-driven vertical progress line + animated phase entrance + progress bars
+- ✅ Downloadable `LuaForge-Roadmap.md` (served from `/public`) with Hero + Nav download buttons
+- ✅ Platform strip in hero: **Coming to macOS · Linux (Tux) · Windows**
+- ✅ Discord invite (`discord.gg/xJPahTQ4c`) wired into Waitlist button + Footer link
+- ✅ **Real waitlist backend** — `POST /api/waitlist` persists to MongoDB (`waitlist` collection)
+  - Deduplication by email (returns `already_registered: true` on repeat)
+  - Optional Resend integration for **welcome email to signup + notification email to owner**
+  - Emails are best-effort; DB write always succeeds so no lead is lost
+  - `GET /api/waitlist/count` for internal use
+- ✅ Frontend Waitlist form POSTs to real backend with loading/error/success states
 
 ## Prioritized Backlog
 

@@ -67,6 +67,10 @@ async def get_status_checks():
     return status_checks
 
 # Include the router in the main app
+from waitlist import register_routes as register_waitlist_routes
+
+register_waitlist_routes(api_router, db)
+
 app.include_router(api_router)
 
 app.add_middleware(

@@ -2,6 +2,14 @@ import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { CheckCircle2, CircleDot, Circle, AlertTriangle, Target, Cpu } from "lucide-react";
 import { PHASES } from "@/data/roadmap";
+import {
+  FADE_UP_XL_INITIAL,
+  FADE_IN_VIEW,
+  VIEWPORT_ONCE_100,
+  VIEWPORT_ONCE,
+  TRANSITION_EASE_OUT,
+  TRANSITION_BAR,
+} from "@/lib/motion";
 
 const StatusPill = ({ status }) => {
   const map = {
@@ -30,15 +38,15 @@ const StatusPill = ({ status }) => {
   );
 };
 
-const PhaseCard = ({ phase, i }) => {
+const PhaseCard = ({ phase }) => {
   return (
     <motion.article
       id={phase.id}
       data-testid={`${phase.id}-card`}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      initial={FADE_UP_XL_INITIAL}
+      whileInView={FADE_IN_VIEW}
+      viewport={VIEWPORT_ONCE_100}
+      transition={TRANSITION_EASE_OUT}
       className="relative grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 border border-white/10 bg-[#121214] p-6 md:p-10 mb-8"
     >
       {/* Left / sticky meta */}
@@ -72,8 +80,8 @@ const PhaseCard = ({ phase, i }) => {
             <motion.div
               initial={{ width: 0 }}
               whileInView={{ width: `${phase.progress}%` }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.2, delay: 0.2, ease: "easeOut" }}
+              viewport={VIEWPORT_ONCE}
+              transition={TRANSITION_BAR}
               className={`absolute inset-y-0 left-0 ${
                 phase.status === "Complete"
                   ? "bg-emerald-400"
@@ -108,7 +116,7 @@ const PhaseCard = ({ phase, i }) => {
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {phase.features.map((f, idx) => (
               <li
-                key={idx}
+                key={`${phase.id}-feat-${f}`}
                 className="flex gap-2 text-sm text-white/85 leading-relaxed"
               >
                 <span className="font-mono text-[#007AFF] shrink-0">
@@ -162,9 +170,9 @@ const PhaseCard = ({ phase, i }) => {
             <AlertTriangle className="w-3 h-3 text-[#FF3B30]" /> Risks & Open Questions
           </div>
           <ul className="space-y-1.5">
-            {phase.risks.map((r, idx) => (
+            {phase.risks.map((r) => (
               <li
-                key={idx}
+                key={`${phase.id}-risk-${r}`}
                 className="text-sm text-white/60 leading-relaxed flex gap-2"
               >
                 <span className="text-[#FF3B30]">→</span>
@@ -223,8 +231,8 @@ const Timeline = () => {
 
         {/* Phases */}
         <div className="relative">
-          {PHASES.map((p, i) => (
-            <PhaseCard key={p.id} phase={p} i={i} />
+          {PHASES.map((p) => (
+            <PhaseCard key={p.id} phase={p} />
           ))}
         </div>
       </div>

@@ -1,6 +1,14 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { STATS } from "@/data/roadmap";
+import {
+  FADE_UP_INITIAL,
+  FADE_UP_LG_INITIAL,
+  FADE_IN_VIEW,
+  VIEWPORT_ONCE,
+  TRANSITION_MED,
+  TRANSITION_LONG,
+} from "@/lib/motion";
 
 const SCRIPT_IMG =
   "https://images.unsplash.com/photo-1671644315465-08aba45bc314?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwyfHxnYW1lJTIwZW5naW5lJTIwdWklMjBkYXJrfGVufDB8fHx8MTc4MzAzODc0MHww&ixlib=rb-4.1.0&q=85";
@@ -66,10 +74,10 @@ const Vision = () => {
         {/* Visual showcase */}
         <div className="grid md:grid-cols-2 gap-6 mt-20">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            initial={FADE_UP_LG_INITIAL}
+            whileInView={FADE_IN_VIEW}
+            viewport={VIEWPORT_ONCE}
+            transition={TRANSITION_LONG}
             className="relative overflow-hidden border border-white/10 bg-[#121214] aspect-[4/3]"
           >
             <img
@@ -89,9 +97,9 @@ const Vision = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={FADE_UP_LG_INITIAL}
+            whileInView={FADE_IN_VIEW}
+            viewport={VIEWPORT_ONCE}
             transition={{ duration: 0.7, delay: 0.15 }}
             className="relative overflow-hidden border border-white/10 bg-[#121214] aspect-[4/3]"
           >
@@ -118,10 +126,10 @@ const Vision = () => {
             <motion.div
               key={s.label}
               data-testid={`stat-${i}`}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
+              initial={FADE_UP_INITIAL}
+              whileInView={FADE_IN_VIEW}
+              viewport={VIEWPORT_ONCE}
+              transition={{ ...TRANSITION_MED, delay: i * 0.08 }}
               className="bg-[#0a0a0b] p-6 md:p-8"
             >
               <div className="font-heading font-black text-4xl md:text-6xl tracking-tighter">

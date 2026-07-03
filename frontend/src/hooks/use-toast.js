@@ -143,7 +143,10 @@ function useToast() {
         listeners.splice(index, 1)
       }
     };
-  }, [state])
+    // `listeners` is module-scoped and `setState` from useState is stable,
+    // so no dependencies are required. Using [state] previously caused the
+    // effect to re-run on every state change unnecessarily.
+  }, [])
 
   return {
     ...state,

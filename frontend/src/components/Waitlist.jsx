@@ -19,8 +19,11 @@ const Waitlist = () => {
       );
       existing.push({ email, at: new Date().toISOString() });
       localStorage.setItem("luaforge_waitlist", JSON.stringify(existing));
-    } catch (err) {
-      /* ignore */
+    } catch (error) {
+      // localStorage can throw (quota exceeded, disabled cookies, private mode).
+      // Log the failure so it's debuggable, but still surface success below since
+      // the signup intent is what matters for this static roadmap.
+      console.error("Waitlist localStorage persistence failed:", error);
     }
     setState("success");
   };

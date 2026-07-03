@@ -1,7 +1,7 @@
 # LuaForge — Development Roadmap
 
 > **A no-code, Roblox-Studio-inspired game engine that ships games to Steam.**
-> Started 2024 · Private Testing 2026 · Public v1.0 target 2028
+> Started 2024 · Editor in development (2025 – 2026, 45%) · Steam launch late 2027
 
 ---
 
@@ -25,7 +25,7 @@ flexibility, and points it at the biggest PC games store in the world:
 
 | Started | Status | Phases | Steam Launch |
 | :------ | :----- | :----- | :----------- |
-| 2024    | Private Testing (v0.6) | 6 | 2027 (Public Testing) → 2027 (Steam Beta) → 2028 (v1.0) |
+| 2024    | In Development (v0.4) | 6 | Late 2027 |
 
 ---
 
@@ -34,11 +34,11 @@ flexibility, and points it at the biggest PC games store in the world:
 | # | Phase | Period | Status |
 | :-: | :---- | :----- | :----- |
 | 01 | Foundation | Q1 – Q4 2024 | ✅ Complete |
-| 02 | Editor & Visual Scripting | Q1 – Q4 2025 | ✅ Complete |
-| 03 | Private Testing — *You Are Here* | Q1 – Q2 2026 | 🔵 In Progress (55%) |
-| 04 | Public Testing | Q1 – Q2 2027 | ⚪ Planned |
-| 05 | Beta & Steam Pipeline | Q3 – Q4 2027 | ⚪ Planned |
-| 06 | Global 1.0 Launch | 2028 | ⚪ Planned |
+| 02 | Editor & Visual Scripting — *You Are Here* | Q1 2025 – Mid 2026 | 🔵 In Progress (45%) |
+| 03 | Private Testing | Q3 – Q4 2026 | ⚪ Planned |
+| 04 | Public Testing | Q1 2027 | ⚪ Planned |
+| 05 | Beta & Steam Pipeline | Q2 – Q3 2027 | ⚪ Planned |
+| 06 | Global 1.0 Launch | Q4 2027 | ⚪ Planned |
 
 ---
 
@@ -73,20 +73,22 @@ engine for shipping games to Steam — and built the technical foundation.
 
 ---
 
-## Phase 02 — Editor & Visual Scripting
+## Phase 02 — Editor & Visual Scripting (You Are Here)
 
-**Period:** Q1 – Q4 2025 · **Status:** Complete · **Progress:** 100%
+**Period:** Q1 2025 – Mid 2026 · **Status:** In Progress · **Progress:** 45%
 
-The editor UX matured into a real creative tool. Non-coders can now drop
-objects, wire logic with visual nodes, and preview builds instantly.
+This is where LuaForge lives right now. The editor shell is up, the
+node-graph runtime works, and we're wiring the visual scripting language
+into a real creative tool. Roughly half the pillars for this phase are
+shipped — the rest are actively being built and internally tested.
 
-### Features Shipped
-1. Docked, multi-viewport editor (Scene, Hierarchy, Inspector, Console)
-2. Drag-and-drop primitive & prefab placement
-3. Visual scripting graph — event → condition → action nodes
-4. Live "Play in Editor" with hot-reload of scripts
-5. Undo/redo history with 500-step buffer
-6. Project templates: Obby, FPS, Tycoon, Racing, 2D Platformer
+### Features (shipped + in-progress)
+1. Docked, multi-viewport editor (Scene, Hierarchy, Inspector, Console) — **done**
+2. Drag-and-drop primitive & prefab placement — **done**
+3. Visual scripting graph (event → condition → action) — **core done, expanding node library**
+4. Live "Play in Editor" with hot-reload of scripts — **in progress**
+5. Undo/redo history with 500-step buffer — planned
+6. Project templates: Obby, FPS, Tycoon, Racing, 2D Platformer — **2 of 5 shipped**
 
 ### Stack
 `C++20` · `Qt 6` · `Node-graph runtime` · `Lua bindings` · `SQLite`
@@ -94,28 +96,30 @@ objects, wire logic with visual nodes, and preview builds instantly.
 ### KPIs & Goals
 | Metric | Value |
 | :----- | :---- |
+| Phase progress | 45% |
 | Editor cold start | 1.8s |
-| Nodes shipped | 80+ |
-| Templates | 5 |
+| Nodes shipped | 40+ / 80 |
+| Templates ready | 2 / 5 |
 
 ### Risks & Open Questions
 - Node-graph performance on 5k+ node projects
 - UX complexity creep — keeping it beginner-friendly
+- Solo-dev velocity vs. remaining scope before testing opens
 
 ---
 
-## Phase 03 — Private Testing (You Are Here)
+## Phase 03 — Private Testing
 
-**Period:** Q1 – Q2 2026 · **Status:** In Progress · **Progress:** 55%
+**Period:** Q3 – Q4 2026 · **Status:** Planned · **Progress:** 0%
 
-LuaForge is in private testing today. A hand-picked circle of creators is
-stress-testing the editor behind closed doors, the AI copilot writes nodes
-from plain English, and we're polishing every rough edge before opening
-the gates.
+Once the editor is production-ready, LuaForge enters private testing. A
+hand-picked circle of ~50 creators will stress-test the editor behind
+closed doors, the AI copilot will draft nodes from plain English, and
+we'll polish every rough edge before opening the gates.
 
-### Features Shipping Now
+### Planned Features
 1. Private testing with ~50 creators (Discord invite-only)
-2. AI Copilot: *"describe it, LuaForge builds it"* — generates node graphs, textures & scripts
+2. AI Copilot — generates node graphs, textures & scripts from plain English
 3. AI asset generator for props, skyboxes & sound FX
 4. Cloud project sync + version history
 5. In-editor tutorial track (30-minute onboarding)
@@ -125,12 +129,12 @@ the gates.
 `Emergent LLM (GPT-5.2)` · `Gemini Nano Banana` · `PostgreSQL` · `S3` · `React (web console)`
 
 ### KPIs & Goals
-| Metric | Value |
-| :----- | :---- |
-| Active private testers | 48 / 50 |
-| Games built in testing | 127 |
-| Median time-to-first-scene | 9 min |
-| AI copilot acceptance rate | 62% |
+| Metric | Target |
+| :----- | :----- |
+| Private testers | 50 |
+| Games built | 100+ |
+| Time-to-first-scene | < 10 min |
+| AI copilot acceptance | 60%+ |
 
 ### Risks & Open Questions
 - LLM latency spikes hurting the "instant feedback" loop
@@ -141,11 +145,10 @@ the gates.
 
 ## Phase 04 — Public Testing
 
-**Period:** Q1 – Q2 2027 · **Status:** Planned · **Progress:** 0%
+**Period:** Q1 2027 · **Status:** Planned · **Progress:** 0%
 
 Doors open. Anyone can sign up, download the editor, and start building —
-no invite required. Public testing is where LuaForge stops being a whisper
-and starts being a movement.
+no invite required.
 
 ### Planned Features
 1. Public sign-ups (no invite gate)
@@ -176,11 +179,10 @@ and starts being a movement.
 
 ## Phase 05 — Beta & Steam Pipeline
 
-**Period:** Q3 – Q4 2027 · **Status:** Planned · **Progress:** 0%
+**Period:** Q2 – Q3 2027 · **Status:** Planned · **Progress:** 0%
 
 The headline promise of LuaForge — *"you built a game, now ship it to
-Steam"* — comes online. The Steam publishing pipeline goes live for every
-public tester.
+Steam"* — comes online.
 
 ### Planned Features
 1. One-click Steam build: SteamPipe upload, depots, launch config
@@ -210,7 +212,7 @@ public tester.
 
 ## Phase 06 — Global 1.0 Launch
 
-**Period:** 2028 · **Status:** Planned · **Progress:** 0%
+**Period:** Q4 2027 · **Status:** Planned · **Progress:** 0%
 
 LuaForge exits beta. A polished, monetized, community-fed engine — the
 fastest way for a non-coder to reach a paying Steam audience.
@@ -266,12 +268,12 @@ fastest way for a non-coder to reach a paying Steam audience.
 ## Timeline at a Glance
 
 ```
-2024 ──▶ 2025 ──▶ 2026 ──▶ early 2027 ──▶ late 2027 ──▶ 2028
-  │        │        │           │              │            │
-  │        │      YOU ARE     Public         Steam       Global
-Founded  Editor    HERE       Testing         Beta        v1.0
+2024 ──▶ 2025-mid 2026 ──▶ late 2026 ──▶ Q1 2027 ──▶ mid 2027 ──▶ late 2027
+  │            │                  │            │            │              │
+  │        YOU ARE              Private     Public       Steam         Global
+Founded     HERE (Editor 45%)    Testing     Testing      Beta          v1.0
 ```
 
 ---
 
-*© 2024 – 2026 LuaForge · Private testing build 0.6.3*
+*© 2024 – 2026 LuaForge · In-development build 0.4.0*

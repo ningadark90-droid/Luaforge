@@ -206,12 +206,12 @@ const Timeline = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
             <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#007AFF] mb-4">
-              // Roadmap · 2024 → 2028
+              // Roadmap · 2024 → 2027
             </div>
             <h2 className="font-heading font-black text-4xl md:text-6xl tracking-tighter leading-[0.95] max-w-3xl">
               Six phases from prototype
               <br />
-              to Steam best-seller.
+              to Steam launch in 2027.
             </h2>
           </div>
           <p className="text-white/60 max-w-md leading-relaxed">

@@ -44,8 +44,6 @@ const Footer = () => {
             </div>
             <ul className="space-y-2 text-white/70">
               <li>Discord</li>
-              <li>Twitter / X</li>
-              <li>YouTube</li>
               <li>Devlog</li>
             </ul>
           </div>

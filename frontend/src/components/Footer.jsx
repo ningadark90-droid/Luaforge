@@ -43,7 +43,17 @@ const Footer = () => {
               Community
             </div>
             <ul className="space-y-2 text-white/70">
-              <li>Discord</li>
+              <li>
+                <a
+                  href="https://discord.gg/xJPahTQ4c"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="footer-discord-link"
+                  className="hover:text-white transition-colors"
+                >
+                  Discord
+                </a>
+              </li>
               <li>Devlog</li>
             </ul>
           </div>

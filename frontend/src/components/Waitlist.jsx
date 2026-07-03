@@ -97,6 +97,32 @@ const Waitlist = () => {
         <div className="mt-8 font-mono text-[10px] uppercase tracking-[0.25em] text-white/30">
           No spam. Only build updates & alpha invites.
         </div>
+
+        <div className="mt-10 flex items-center justify-center gap-3">
+          <div className="h-px w-10 bg-white/15" />
+          <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">
+            Or hang out in the community
+          </span>
+          <div className="h-px w-10 bg-white/15" />
+        </div>
+
+        <a
+          href="https://discord.gg/xJPahTQ4c"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="waitlist-discord-link"
+          className="mt-4 inline-flex items-center gap-2 border border-[#5865F2]/60 bg-[#5865F2]/10 text-white px-5 py-3 font-mono text-xs uppercase tracking-widest hover:bg-[#5865F2]/25 transition-colors"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="w-4 h-4"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M20.317 4.369A19.79 19.79 0 0016.558 3.2a.075.075 0 00-.079.037c-.34.607-.719 1.4-.984 2.023a18.31 18.31 0 00-5.489 0 12.68 12.68 0 00-.997-2.023.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.056 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.105 13.098 13.098 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.077-.01c3.927 1.793 8.18 1.793 12.061 0a.074.074 0 01.078.009c.12.099.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.077.077 0 00-.041.106c.36.699.772 1.363 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.331c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.094 2.157 2.418 0 1.334-.947 2.419-2.157 2.419z" />
+          </svg>
+          Join the Discord
+        </a>
       </div>
     </section>
   );

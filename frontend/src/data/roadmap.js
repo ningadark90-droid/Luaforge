@@ -263,6 +263,6 @@ export const PILLARS = [
 export const STATS = [
   { value: "6", label: "Development Phases" },
   { value: "45%", label: "Editor Build Progress" },
-  { value: "2028", label: "Steam Launch Year" },
+  { value: "2028", label: "LuaForge v1.0 Release" },
   { value: "2027", label: "Public Testing Opens" },
 ];

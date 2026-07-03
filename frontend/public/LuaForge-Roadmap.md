@@ -1,7 +1,7 @@
 # LuaForge — Development Roadmap
 
-> **A no-code, Roblox-Studio-inspired game engine that ships games to Steam.**
-> Started 2024 · Editor in development (2025 – 2026, 45%) · Steam launch 2028
+> **A no-code, Roblox-Studio-inspired game engine — for making games you publish to Steam.**
+> Started 2024 · Editor in development (2025 – 2026, 45%) · LuaForge v1.0 in 2028
 
 ---
 
@@ -23,8 +23,8 @@ flexibility, and points it at the biggest PC games store in the world:
 
 ## Snapshot
 
-| Started | Status | Phases | Steam Launch |
-| :------ | :----- | :----- | :----------- |
+| Started | Status | Phases | LuaForge v1.0 |
+| :------ | :----- | :----- | :------------ |
 | 2024    | In Development (v0.4) | 6 | 2028 |
 
 ---

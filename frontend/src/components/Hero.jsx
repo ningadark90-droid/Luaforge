@@ -53,7 +53,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.1 }}
           className="font-heading font-black text-5xl sm:text-7xl lg:text-[8rem] leading-[0.9] tracking-tighter max-w-5xl"
         >
-          Ship a Steam game.
+          Make Steam games.
           <br />
           <span className="text-white/40">Never write</span>{" "}
           <span className="relative inline-block">
@@ -70,8 +70,8 @@ const Hero = () => {
           className="mt-10 max-w-2xl text-lg md:text-xl text-white/70 leading-relaxed"
         >
           LuaForge is a no-code game engine born in 2024, inspired by Roblox
-          Studio, and built to publish playable, sellable, real games to Steam.
-          Drag. Drop. Wire. Ship.
+          Studio, and built so anyone can create playable, sellable games and
+          publish them to Steam. Drag. Drop. Wire. Ship.
         </motion.p>
 
         {/* CTAs */}

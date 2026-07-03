@@ -211,7 +211,7 @@ const Timeline = () => {
             <h2 className="font-heading font-black text-4xl md:text-6xl tracking-tighter leading-[0.95] max-w-3xl">
               Six phases from prototype
               <br />
-              to Steam launch in 2028.
+              to LuaForge v1.0 in 2028.
             </h2>
           </div>
           <p className="text-white/60 max-w-md leading-relaxed">

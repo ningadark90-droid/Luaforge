@@ -103,16 +103,53 @@ export const PHASES = [
   {
     id: "phase-4",
     index: "04",
-    period: "Q3 2026 – Q2 2027",
-    year: "2026 – 2027",
+    period: "Q1 – Q2 2027",
+    year: "Early 2027",
+    title: "Public Testing",
+    subtitle: "Open beta doors, thousands of creators, live editor",
+    status: "Planned",
+    progress: 0,
+    summary:
+      "Doors open. Anyone can sign up, download the editor, and start building — no invite required. Public testing is where LuaForge stops being a whisper and starts being a movement.",
+    features: [
+      "Public sign-ups (no invite gate)",
+      "Free forever tier + Creator Pro paid plan",
+      "Public bug tracker + weekly patch cadence",
+      "Community-run Discord support channels",
+      "Live-ops dashboard for editor telemetry",
+      "First LuaForge Showcase event (creator demo day)",
+      "Feature-request voting board",
+    ],
+    stack: [
+      "PostHog (product analytics)",
+      "Sentry (crash reporting)",
+      "Cloudflare (edge CDN)",
+      "Discord API (community bots)",
+    ],
+    kpis: [
+      { label: "Public sign-ups", value: "10,000+" },
+      { label: "Weekly active creators", value: "3,000" },
+      { label: "Median session length", value: "38 min" },
+      { label: "Bug SLA (P0 fix)", value: "< 48h" },
+    ],
+    risks: [
+      "Support load spike from open sign-ups",
+      "Server scaling under unpredictable traffic",
+      "Community moderation at day-one scale",
+    ],
+  },
+  {
+    id: "phase-5",
+    index: "05",
+    period: "Q3 – Q4 2027",
+    year: "Late 2027",
     title: "Beta & Steam Pipeline",
     subtitle: "One-click publishing to the world's biggest PC store",
     status: "Planned",
     progress: 0,
     summary:
-      "The headline promise of LuaForge — 'you built a game, now ship it to Steam' — comes online. Public beta opens the doors to thousands of creators.",
+      "The headline promise of LuaForge — 'you built a game, now ship it to Steam' — comes online. The Steam publishing pipeline goes live for every public tester.",
     features: [
-      "Public beta (open sign-ups, free tier + Creator Pro)",
       "One-click Steam build: SteamPipe upload, depots, launch config",
       "Steamworks integration: achievements, leaderboards, Workshop",
       "Windows / macOS / Linux export targets",
@@ -127,10 +164,10 @@ export const PHASES = [
       "Stripe Connect (marketplace payouts)",
     ],
     kpis: [
-      { label: "Beta signups target", value: "10,000" },
       { label: "Games published to Steam", value: "250+" },
       { label: "Marketplace SKUs at launch", value: "1,500" },
       { label: "Creator payout ratio", value: "70%" },
+      { label: "Steam approval rate", value: "> 85%" },
     ],
     risks: [
       "Steam Direct approval friction for first-time creators",
@@ -139,8 +176,8 @@ export const PHASES = [
     ],
   },
   {
-    id: "phase-5",
-    index: "05",
+    id: "phase-6",
+    index: "06",
     period: "Q3 2027 – 2028",
     year: "2027 – 2028",
     title: "Global 1.0 Launch",
@@ -222,8 +259,8 @@ export const PILLARS = [
 ];
 
 export const STATS = [
-  { value: "5", label: "Development Phases" },
-  { value: "48", label: "Alpha Creators Testing Now" },
-  { value: "127", label: "Games Built in Alpha" },
-  { value: "2027", label: "Public Steam Launch" },
+  { value: "6", label: "Development Phases" },
+  { value: "48", label: "Private Testers Right Now" },
+  { value: "127", label: "Games Built in Testing" },
+  { value: "2027", label: "Public Testing Opens" },
 ];

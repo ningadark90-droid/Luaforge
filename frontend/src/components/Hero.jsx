@@ -110,7 +110,7 @@ const Hero = () => {
           {[
             { k: "STARTED", v: "2024" },
             { k: "STATUS", v: "Private Testing" },
-            { k: "PHASES", v: "5" },
+            { k: "PHASES", v: "6" },
             { k: "LAUNCH", v: "2027" },
           ].map((m) => (
             <div key={m.k} className="px-4 md:px-6 py-5">

@@ -209,7 +209,7 @@ const Timeline = () => {
               // Roadmap · 2024 → 2028
             </div>
             <h2 className="font-heading font-black text-4xl md:text-6xl tracking-tighter leading-[0.95] max-w-3xl">
-              Five phases from prototype
+              Six phases from prototype
               <br />
               to Steam best-seller.
             </h2>

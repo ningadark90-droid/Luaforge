@@ -25,7 +25,7 @@ flexibility, and points it at the biggest PC games store in the world:
 
 | Started | Status | Phases | Steam Launch |
 | :------ | :----- | :----- | :----------- |
-| 2024    | Private Testing (v0.6) | 5 | 2027 (Beta) → 2028 (v1.0) |
+| 2024    | Private Testing (v0.6) | 6 | 2027 (Public Testing) → 2027 (Steam Beta) → 2028 (v1.0) |
 
 ---
 
@@ -36,8 +36,9 @@ flexibility, and points it at the biggest PC games store in the world:
 | 01 | Foundation | Q1 – Q4 2024 | ✅ Complete |
 | 02 | Editor & Visual Scripting | Q1 – Q4 2025 | ✅ Complete |
 | 03 | Private Testing — *You Are Here* | Q1 – Q2 2026 | 🔵 In Progress (55%) |
-| 04 | Beta & Steam Pipeline | Q3 2026 – Q2 2027 | ⚪ Planned |
-| 05 | Global 1.0 Launch | Q3 2027 – 2028 | ⚪ Planned |
+| 04 | Public Testing | Q1 – Q2 2027 | ⚪ Planned |
+| 05 | Beta & Steam Pipeline | Q3 – Q4 2027 | ⚪ Planned |
+| 06 | Global 1.0 Launch | 2028 | ⚪ Planned |
 
 ---
 
@@ -138,22 +139,56 @@ the gates.
 
 ---
 
-## Phase 04 — Beta & Steam Pipeline
+## Phase 04 — Public Testing
 
-**Period:** Q3 2026 – Q2 2027 · **Status:** Planned · **Progress:** 0%
+**Period:** Q1 – Q2 2027 · **Status:** Planned · **Progress:** 0%
 
-The headline promise of LuaForge — *"you built a game, now ship it to
-Steam"* — comes online. Public beta opens the doors to thousands of
-creators.
+Doors open. Anyone can sign up, download the editor, and start building —
+no invite required. Public testing is where LuaForge stops being a whisper
+and starts being a movement.
 
 ### Planned Features
-1. Public beta (open sign-ups, free tier + Creator Pro)
-2. One-click Steam build: SteamPipe upload, depots, launch config
-3. Steamworks integration: achievements, leaderboards, Workshop
-4. Windows / macOS / Linux export targets
-5. Multiplayer starter kit (netcode + relay servers)
-6. Asset marketplace (free + paid, 70/30 rev share to creators)
-7. In-editor monetization hooks (Steam DLC & microtxn templates)
+1. Public sign-ups (no invite gate)
+2. Free forever tier + Creator Pro paid plan
+3. Public bug tracker + weekly patch cadence
+4. Community-run Discord support channels
+5. Live-ops dashboard for editor telemetry
+6. First LuaForge Showcase event (creator demo day)
+7. Feature-request voting board
+
+### Stack
+`PostHog` · `Sentry` · `Cloudflare` · `Discord API`
+
+### KPIs & Goals
+| Metric | Target |
+| :----- | :----- |
+| Public sign-ups | 10,000+ |
+| Weekly active creators | 3,000 |
+| Median session length | 38 min |
+| Bug SLA (P0 fix) | < 48h |
+
+### Risks & Open Questions
+- Support load spike from open sign-ups
+- Server scaling under unpredictable traffic
+- Community moderation at day-one scale
+
+---
+
+## Phase 05 — Beta & Steam Pipeline
+
+**Period:** Q3 – Q4 2027 · **Status:** Planned · **Progress:** 0%
+
+The headline promise of LuaForge — *"you built a game, now ship it to
+Steam"* — comes online. The Steam publishing pipeline goes live for every
+public tester.
+
+### Planned Features
+1. One-click Steam build: SteamPipe upload, depots, launch config
+2. Steamworks integration: achievements, leaderboards, Workshop
+3. Windows / macOS / Linux export targets
+4. Multiplayer starter kit (netcode + relay servers)
+5. Asset marketplace (free + paid, 70/30 rev share to creators)
+6. In-editor monetization hooks (Steam DLC & microtxn templates)
 
 ### Stack
 `Steamworks SDK` · `GameNetworkingSockets` · `AWS GameLift` · `Stripe Connect`
@@ -161,10 +196,10 @@ creators.
 ### KPIs & Goals
 | Metric | Target |
 | :----- | :----- |
-| Beta signups | 10,000 |
 | Games published to Steam | 250+ |
 | Marketplace SKUs at launch | 1,500 |
 | Creator payout ratio | 70% |
+| Steam approval rate | > 85% |
 
 ### Risks & Open Questions
 - Steam Direct approval friction for first-time creators
@@ -173,9 +208,9 @@ creators.
 
 ---
 
-## Phase 05 — Global 1.0 Launch
+## Phase 06 — Global 1.0 Launch
 
-**Period:** Q3 2027 – 2028 · **Status:** Planned · **Progress:** 0%
+**Period:** 2028 · **Status:** Planned · **Progress:** 0%
 
 LuaForge exits beta. A polished, monetized, community-fed engine — the
 fastest way for a non-coder to reach a paying Steam audience.
@@ -231,10 +266,10 @@ fastest way for a non-coder to reach a paying Steam audience.
 ## Timeline at a Glance
 
 ```
-2024 ──▶ 2025 ──▶ 2026 ──▶ 2027 ──▶ 2028
-  │        │        │        │        │
-  │        │      YOU ARE   Steam    Global
-Founded  Editor    HERE     Beta     v1.0
+2024 ──▶ 2025 ──▶ 2026 ──▶ early 2027 ──▶ late 2027 ──▶ 2028
+  │        │        │           │              │            │
+  │        │      YOU ARE     Public         Steam       Global
+Founded  Editor    HERE       Testing         Beta        v1.0
 ```
 
 ---

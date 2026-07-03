@@ -1,0 +1,229 @@
+// LuaForge development roadmap data
+// Each phase drives the timeline UI
+
+export const PHASES = [
+  {
+    id: "phase-1",
+    index: "01",
+    period: "Q1 – Q4 2024",
+    year: "2024",
+    title: "Foundation",
+    subtitle: "Concept, research & core engine skeleton",
+    status: "Complete",
+    progress: 100,
+    summary:
+      "LuaForge was born. We defined the vision — a no-code, Roblox-Studio-inspired engine for shipping games to Steam — and built the technical foundation.",
+    features: [
+      "Product vision & pitch deck drafted",
+      "Competitive teardown (Roblox Studio, GDevelop, Godot, Construct)",
+      "Rendering pipeline research (OpenGL vs. Vulkan vs. WebGPU)",
+      "Core engine skeleton: entity system, scene graph, asset loader",
+      "Internal Lua sandbox spike (Lua 5.4 + LuaJIT eval)",
+      "First 'hello cube' scene rendered in editor shell",
+    ],
+    stack: ["C++20", "Lua 5.4", "OpenGL 4.6", "CMake", "Dear ImGui"],
+    kpis: [
+      { label: "Engine boot time", value: "< 1.2s" },
+      { label: "Test scenes built", value: "12" },
+      { label: "Team size", value: "1 dev" },
+    ],
+    risks: [
+      "Solo-dev bandwidth vs. engine scope",
+      "Choosing a rendering API that scales to Steam-class titles",
+    ],
+  },
+  {
+    id: "phase-2",
+    index: "02",
+    period: "Q1 – Q4 2025",
+    year: "2025",
+    title: "Editor & Visual Scripting",
+    subtitle: "The Roblox-Studio-style workspace comes online",
+    status: "Complete",
+    progress: 100,
+    summary:
+      "The editor UX matured into a real creative tool. Non-coders can now drop objects, wire logic with visual nodes, and preview builds instantly.",
+    features: [
+      "Docked, multi-viewport editor (Scene, Hierarchy, Inspector, Console)",
+      "Drag-and-drop primitive & prefab placement",
+      "Visual scripting graph — event → condition → action nodes",
+      "Live 'Play in Editor' with hot-reload of scripts",
+      "Undo/redo history with 500-step buffer",
+      "Project templates: Obby, FPS, Tycoon, Racing, 2D Platformer",
+    ],
+    stack: ["C++20", "Qt 6", "Node-graph runtime", "Lua bindings", "SQLite"],
+    kpis: [
+      { label: "Editor cold start", value: "1.8s" },
+      { label: "Nodes shipped", value: "80+" },
+      { label: "Templates", value: "5" },
+    ],
+    risks: [
+      "Node-graph performance on 5k+ node projects",
+      "UX complexity creep — keeping it beginner-friendly",
+    ],
+  },
+  {
+    id: "phase-3",
+    index: "03",
+    period: "Q1 – Q2 2026",
+    year: "2026",
+    title: "Prototype — You Are Here",
+    subtitle: "AI helpers, closed alpha, and creator playtesting",
+    status: "In Progress",
+    progress: 55,
+    summary:
+      "LuaForge is a working prototype today. A small circle of creators is stress-testing the editor, the AI copilot writes nodes from plain English, and we're polishing every rough edge.",
+    features: [
+      "Closed alpha with ~50 creators (Discord invite-only)",
+      "AI Copilot: 'describe it, LuaForge builds it' — generates node graphs, textures & scripts",
+      "AI asset generator for props, skyboxes & sound FX",
+      "Cloud project sync + version history",
+      "In-editor tutorial track (30-minute onboarding)",
+      "Bug/telemetry pipeline (Sentry + custom crash reporter)",
+    ],
+    stack: [
+      "Emergent LLM (GPT-5.2)",
+      "Gemini Nano Banana",
+      "PostgreSQL",
+      "S3",
+      "React (web console)",
+    ],
+    kpis: [
+      { label: "Active alpha creators", value: "48 / 50" },
+      { label: "Games built in-alpha", value: "127" },
+      { label: "Median time-to-first-scene", value: "9 min" },
+      { label: "AI copilot acceptance rate", value: "62%" },
+    ],
+    risks: [
+      "LLM latency spikes hurting the 'instant feedback' loop",
+      "Alpha creators outrunning available templates",
+      "Scope discipline — resisting feature bloat pre-beta",
+    ],
+  },
+  {
+    id: "phase-4",
+    index: "04",
+    period: "Q3 2026 – Q2 2027",
+    year: "2026 – 2027",
+    title: "Beta & Steam Pipeline",
+    subtitle: "One-click publishing to the world's biggest PC store",
+    status: "Planned",
+    progress: 0,
+    summary:
+      "The headline promise of LuaForge — 'you built a game, now ship it to Steam' — comes online. Public beta opens the doors to thousands of creators.",
+    features: [
+      "Public beta (open sign-ups, free tier + Creator Pro)",
+      "One-click Steam build: SteamPipe upload, depots, launch config",
+      "Steamworks integration: achievements, leaderboards, Workshop",
+      "Windows / macOS / Linux export targets",
+      "Multiplayer starter kit (netcode + relay servers)",
+      "Asset marketplace (free + paid, 70/30 rev share to creators)",
+      "In-editor monetization hooks (Steam DLC & microtxn templates)",
+    ],
+    stack: [
+      "Steamworks SDK",
+      "GameNetworkingSockets",
+      "AWS GameLift",
+      "Stripe Connect (marketplace payouts)",
+    ],
+    kpis: [
+      { label: "Beta signups target", value: "10,000" },
+      { label: "Games published to Steam", value: "250+" },
+      { label: "Marketplace SKUs at launch", value: "1,500" },
+      { label: "Creator payout ratio", value: "70%" },
+    ],
+    risks: [
+      "Steam Direct approval friction for first-time creators",
+      "Netcode quality on low-end hardware",
+      "Marketplace moderation at scale",
+    ],
+  },
+  {
+    id: "phase-5",
+    index: "05",
+    period: "Q3 2027 – 2028",
+    year: "2027 – 2028",
+    title: "Global 1.0 Launch",
+    subtitle: "LuaForge goes public. Anyone can ship a Steam game.",
+    status: "Planned",
+    progress: 0,
+    summary:
+      "LuaForge exits beta. A polished, monetized, community-fed engine — the fastest way for a non-coder to reach a paying Steam audience.",
+    features: [
+      "LuaForge 1.0 stable release",
+      "Console export research spike (Switch 2, Xbox, PS5)",
+      "LuaForge Academy — free video curriculum & certification",
+      "Creator Fund: $1M grant program for standout titles",
+      "Team collaboration (multi-cursor editing, roles, PR reviews)",
+      "Mobile companion app (project browser, remote playtest)",
+      "Localized editor: EN, ES, PT-BR, DE, JP, KR, ZH",
+    ],
+    stack: [
+      "LuaForge Cloud (self-hosted K8s)",
+      "Stripe billing",
+      "CDN (Cloudflare)",
+      "Analytics (PostHog)",
+    ],
+    kpis: [
+      { label: "Monthly active creators", value: "100k target" },
+      { label: "Titles on Steam", value: "5,000+" },
+      { label: "Creator revenue paid out", value: "$5M+ ARR" },
+      { label: "NPS", value: "> 55" },
+    ],
+    risks: [
+      "Platform-fee pressure squeezing creator margins",
+      "Console cert timelines outside our control",
+      "Support load scaling with creator base",
+    ],
+  },
+];
+
+export const PILLARS = [
+  {
+    icon: "MousePointerClick",
+    title: "No-Code Visual Scripting",
+    body: "Event → Condition → Action nodes. Wire logic like Lego. Under the hood: Lua 5.4 with hot-reload.",
+  },
+  {
+    icon: "LayoutDashboard",
+    title: "Studio-Style Editor",
+    body: "Docked panels, scene hierarchy, inspector, live preview. Familiar if you've touched Roblox Studio or Unity.",
+  },
+  {
+    icon: "Rocket",
+    title: "One-Click Steam Publish",
+    body: "SteamPipe, depots, achievements, Workshop — LuaForge handles the pipeline you never wanted to learn.",
+  },
+  {
+    icon: "Sparkles",
+    title: "AI Copilot",
+    body: "Describe a mechanic in plain English. LuaForge drafts the node graph, spawns props, and wires the events.",
+  },
+  {
+    icon: "Boxes",
+    title: "Asset Marketplace",
+    body: "Free & paid props, sounds, shaders. Creators keep 70%. Every asset drag-drops straight into your scene.",
+  },
+  {
+    icon: "Users",
+    title: "Multiplayer Starter Kits",
+    body: "Netcode, matchmaking, relay servers pre-wired. Ship co-op or competitive without touching sockets.",
+  },
+  {
+    icon: "GraduationCap",
+    title: "Templates & Academy",
+    body: "Obby, FPS, tycoon, racing, 2D platformer. Free video curriculum. Zero → first Steam page in a weekend.",
+  },
+  {
+    icon: "Coins",
+    title: "Built-In Monetization",
+    body: "DLC, microtransactions, Steam achievements, and creator-side revenue share — configured in the inspector.",
+  },
+];
+
+export const STATS = [
+  { value: "5", label: "Development Phases" },
+  { value: "48", label: "Alpha Creators Testing Now" },
+  { value: "127", label: "Games Built in Alpha" },
+  { value: "2027", label: "Public Steam Launch" },
+];

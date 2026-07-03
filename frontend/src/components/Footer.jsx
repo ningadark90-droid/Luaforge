@@ -33,7 +33,7 @@ const Footer = () => {
             <ul className="space-y-2 text-white/70">
               <li>2024 · Foundation</li>
               <li>2025 · Editor</li>
-              <li>2026 · Prototype</li>
+              <li>2026 · Private Testing</li>
               <li>2027 · Steam Beta</li>
               <li>2028 · v1.0</li>
             </ul>
@@ -74,7 +74,7 @@ const Footer = () => {
           <div>© 2024 – 2026 LuaForge · All Rights Reserved</div>
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 bg-[#007AFF] animate-pulse rounded-full" />
-            Build 0.6.3 · Prototype
+            Build 0.6.3 · Private Testing
             <span className="blink">_</span>
           </div>
         </div>

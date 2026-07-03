@@ -37,7 +37,7 @@ const Waitlist = () => {
       <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
       <div className="relative max-w-4xl mx-auto px-6 md:px-12 text-center">
         <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#007AFF] mb-6">
-          // Closed Alpha · Public Beta 2026
+          // Private Testing · Public Beta 2026
         </div>
         <h2 className="font-heading font-black text-4xl md:text-6xl tracking-tighter leading-[0.95]">
           Get on the list.
@@ -45,7 +45,7 @@ const Waitlist = () => {
           <span className="text-white/40">Ship first.</span>
         </h2>
         <p className="mt-6 text-white/60 max-w-xl mx-auto leading-relaxed">
-          We invite creators from the waitlist into every new alpha wave.
+          We invite creators from the waitlist into every new testing wave.
           Drop your email — first come, first shipped.
         </p>
 
@@ -95,7 +95,7 @@ const Waitlist = () => {
         )}
 
         <div className="mt-8 font-mono text-[10px] uppercase tracking-[0.25em] text-white/30">
-          No spam. Only build updates & alpha invites.
+          No spam. Only build updates & test invites.
         </div>
 
         <div className="mt-10 flex items-center justify-center gap-3">

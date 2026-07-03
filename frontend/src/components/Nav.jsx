@@ -22,7 +22,7 @@ const Nav = () => {
             LUAFORGE
           </span>
           <span className="hidden sm:inline font-mono text-[10px] text-white/40 border border-white/15 px-1.5 py-0.5 ml-1">
-            v0.6 · PROTOTYPE
+            v0.6 · PRIVATE TESTING
           </span>
         </a>
 

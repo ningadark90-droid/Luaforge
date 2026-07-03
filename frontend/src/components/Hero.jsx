@@ -43,7 +43,7 @@ const Hero = () => {
           <span className="w-2 h-2 bg-[#007AFF] rounded-full animate-pulse" />
           <span>LuaForge Roadmap · Est. 2024</span>
           <span className="text-white/20">//</span>
-          <span className="text-[#007AFF]">Prototype Live · 2026</span>
+          <span className="text-[#007AFF]">Private Testing · 2026</span>
         </motion.div>
 
         {/* Headline */}
@@ -109,7 +109,7 @@ const Hero = () => {
         >
           {[
             { k: "STARTED", v: "2024" },
-            { k: "STATUS", v: "Prototype" },
+            { k: "STATUS", v: "Private Testing" },
             { k: "PHASES", v: "5" },
             { k: "LAUNCH", v: "2027" },
           ].map((m) => (

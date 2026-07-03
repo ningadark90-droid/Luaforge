@@ -1,7 +1,7 @@
 # LuaForge — Development Roadmap
 
 > **A no-code, Roblox-Studio-inspired game engine that ships games to Steam.**
-> Started 2024 · Prototype live 2026 · Public v1.0 target 2028
+> Started 2024 · Private Testing 2026 · Public v1.0 target 2028
 
 ---
 
@@ -25,7 +25,7 @@ flexibility, and points it at the biggest PC games store in the world:
 
 | Started | Status | Phases | Steam Launch |
 | :------ | :----- | :----- | :----------- |
-| 2024    | Prototype (v0.6) | 5 | 2027 (Beta) → 2028 (v1.0) |
+| 2024    | Private Testing (v0.6) | 5 | 2027 (Beta) → 2028 (v1.0) |
 
 ---
 
@@ -35,7 +35,7 @@ flexibility, and points it at the biggest PC games store in the world:
 | :-: | :---- | :----- | :----- |
 | 01 | Foundation | Q1 – Q4 2024 | ✅ Complete |
 | 02 | Editor & Visual Scripting | Q1 – Q4 2025 | ✅ Complete |
-| 03 | Prototype — *You Are Here* | Q1 – Q2 2026 | 🔵 In Progress (55%) |
+| 03 | Private Testing — *You Are Here* | Q1 – Q2 2026 | 🔵 In Progress (55%) |
 | 04 | Beta & Steam Pipeline | Q3 2026 – Q2 2027 | ⚪ Planned |
 | 05 | Global 1.0 Launch | Q3 2027 – 2028 | ⚪ Planned |
 
@@ -103,16 +103,17 @@ objects, wire logic with visual nodes, and preview builds instantly.
 
 ---
 
-## Phase 03 — Prototype (You Are Here)
+## Phase 03 — Private Testing (You Are Here)
 
 **Period:** Q1 – Q2 2026 · **Status:** In Progress · **Progress:** 55%
 
-LuaForge is a working prototype today. A small circle of creators is
-stress-testing the editor, the AI copilot writes nodes from plain English,
-and we're polishing every rough edge.
+LuaForge is in private testing today. A hand-picked circle of creators is
+stress-testing the editor behind closed doors, the AI copilot writes nodes
+from plain English, and we're polishing every rough edge before opening
+the gates.
 
 ### Features Shipping Now
-1. Closed alpha with ~50 creators (Discord invite-only)
+1. Private testing with ~50 creators (Discord invite-only)
 2. AI Copilot: *"describe it, LuaForge builds it"* — generates node graphs, textures & scripts
 3. AI asset generator for props, skyboxes & sound FX
 4. Cloud project sync + version history
@@ -125,14 +126,14 @@ and we're polishing every rough edge.
 ### KPIs & Goals
 | Metric | Value |
 | :----- | :---- |
-| Active alpha creators | 48 / 50 |
-| Games built in-alpha | 127 |
+| Active private testers | 48 / 50 |
+| Games built in testing | 127 |
 | Median time-to-first-scene | 9 min |
 | AI copilot acceptance rate | 62% |
 
 ### Risks & Open Questions
 - LLM latency spikes hurting the "instant feedback" loop
-- Alpha creators outrunning available templates
+- Private testers outrunning available templates
 - Scope discipline — resisting feature bloat pre-beta
 
 ---
@@ -238,4 +239,4 @@ Founded  Editor    HERE     Beta     v1.0
 
 ---
 
-*© 2024 – 2026 LuaForge · Prototype build 0.6.3*
+*© 2024 – 2026 LuaForge · Private testing build 0.6.3*

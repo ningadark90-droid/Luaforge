@@ -59,7 +59,7 @@ const Waitlist = () => {
       <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
       <div className="relative max-w-4xl mx-auto px-6 md:px-12 text-center">
         <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-[#007AFF] mb-6">
-          // Private Testing · Public Launch 2027
+          // Private Testing · Public Launch 2028
         </div>
         <h2 className="font-heading font-black text-4xl md:text-6xl tracking-tighter leading-[0.95]">
           Get on the list.

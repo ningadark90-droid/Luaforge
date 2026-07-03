@@ -154,7 +154,7 @@ const Hero = () => {
             { k: "STARTED", v: "2024" },
             { k: "STATUS", v: "In Development" },
             { k: "PHASES", v: "6" },
-            { k: "LAUNCH", v: "2027" },
+            { k: "LAUNCH", v: "2028" },
           ].map((m) => (
             <div key={m.k} className="px-4 md:px-6 py-5">
               <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">

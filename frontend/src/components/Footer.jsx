@@ -35,8 +35,8 @@ const Footer = () => {
               <li>2025 – 2026 · Editor (You Are Here)</li>
               <li>Late 2026 · Private Testing</li>
               <li>Early 2027 · Public Testing</li>
-              <li>Mid 2027 · Steam Beta</li>
-              <li>Late 2027 · v1.0 Launch</li>
+              <li>Late 2027 · Steam Beta</li>
+              <li>2028 · v1.0 Launch</li>
             </ul>
           </div>
           <div>

@@ -105,7 +105,7 @@ export const PHASES = [
   {
     id: "phase-4",
     index: "04",
-    period: "Q1 2027",
+    period: "Q1 – Q2 2027",
     year: "Early 2027",
     title: "Public Testing",
     subtitle: "Open beta doors, thousands of creators, live editor",
@@ -143,8 +143,8 @@ export const PHASES = [
   {
     id: "phase-5",
     index: "05",
-    period: "Q2 – Q3 2027",
-    year: "Mid 2027",
+    period: "Q3 – Q4 2027",
+    year: "Late 2027",
     title: "Beta & Steam Pipeline",
     subtitle: "One-click publishing to the world's biggest PC store",
     status: "Planned",
@@ -180,8 +180,8 @@ export const PHASES = [
   {
     id: "phase-6",
     index: "06",
-    period: "Q4 2027",
-    year: "Late 2027",
+    period: "2028",
+    year: "2028",
     title: "Global 1.0 Launch",
     subtitle: "LuaForge goes public. Anyone can ship a Steam game.",
     status: "Planned",
@@ -263,6 +263,6 @@ export const PILLARS = [
 export const STATS = [
   { value: "6", label: "Development Phases" },
   { value: "45%", label: "Editor Build Progress" },
-  { value: "2027", label: "Steam Launch Year" },
+  { value: "2028", label: "Steam Launch Year" },
   { value: "2027", label: "Public Testing Opens" },
 ];

@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Menu } from "lucide-react";
+import { ArrowUpRight, Menu, Download } from "lucide-react";
 
 const Nav = () => {
   return (
@@ -41,14 +41,25 @@ const Nav = () => {
           </a>
         </nav>
 
-        <a
-          href="#waitlist"
-          data-testid="nav-cta"
-          className="group hidden sm:inline-flex items-center gap-2 bg-white text-black px-4 py-2 text-xs font-mono uppercase tracking-widest hover:bg-white/80 transition-colors"
-        >
-          Join Waitlist
-          <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-        </a>
+        <div className="hidden sm:flex items-center gap-3">
+          <a
+            href="/LuaForge-Roadmap.md"
+            download="LuaForge-Roadmap.md"
+            data-testid="nav-download"
+            className="group inline-flex items-center gap-2 border border-white/20 hover:bg-white/10 text-white px-3 py-2 text-xs font-mono uppercase tracking-widest transition-colors"
+          >
+            <Download className="w-3.5 h-3.5" />
+            Download .md
+          </a>
+          <a
+            href="#waitlist"
+            data-testid="nav-cta"
+            className="group inline-flex items-center gap-2 bg-white text-black px-4 py-2 text-xs font-mono uppercase tracking-widest hover:bg-white/80 transition-colors"
+          >
+            Join Waitlist
+            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </a>
+        </div>
         <button
           data-testid="nav-menu-mobile"
           className="sm:hidden text-white/80"

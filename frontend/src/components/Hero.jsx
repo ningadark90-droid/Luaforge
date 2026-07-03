@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Download, ArrowUpRight } from "lucide-react";
 
 const HERO_IMG =
   "https://images.unsplash.com/photo-1759210358926-4673cc44d35f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGdyaWQlMjBibHVlcHJpbnQlMjBkYXJrfGVufDB8fHx8MTc4MzAzODc0MHww&ixlib=rb-4.1.0&q=85";
@@ -73,6 +73,32 @@ const Hero = () => {
           Studio, and built to publish playable, sellable, real games to Steam.
           Drag. Drop. Wire. Ship.
         </motion.p>
+
+        {/* CTAs */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.4 }}
+          className="mt-8 flex flex-wrap items-center gap-3"
+        >
+          <a
+            href="/LuaForge-Roadmap.md"
+            download="LuaForge-Roadmap.md"
+            data-testid="hero-download-roadmap"
+            className="group inline-flex items-center gap-2 bg-white text-black px-5 py-3 text-xs font-mono uppercase tracking-widest hover:bg-white/80 transition-colors"
+          >
+            <Download className="w-4 h-4" />
+            Download Roadmap (.md)
+          </a>
+          <a
+            href="#timeline"
+            data-testid="hero-view-timeline"
+            className="group inline-flex items-center gap-2 border border-white/20 hover:bg-white/10 text-white px-5 py-3 text-xs font-mono uppercase tracking-widest transition-colors"
+          >
+            View Timeline
+            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </a>
+        </motion.div>
 
         {/* Meta strip */}
         <motion.div

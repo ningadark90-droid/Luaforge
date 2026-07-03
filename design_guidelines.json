@@ -1,0 +1,88 @@
+{
+  "project_name": "LuaForge",
+  "domain": "Game Engine SaaS / Developer Tools",
+  "theme": "Dark",
+  "archetype": "Archetype 4 (Swiss & High-Contrast) + Retro-Futurism",
+  "emotional_tone": "Authoritative, Technical, Expansive, Empowering",
+  "colors": {
+    "background": "#0A0A0B",
+    "surface": "#121214",
+    "surface_elevated": "#1A1A1D",
+    "primary": "#FFFFFF",
+    "secondary": "#A1A1AA",
+    "accent_primary": "#007AFF",
+    "accent_secondary": "#FF3B30",
+    "border": "rgba(255, 255, 255, 0.1)",
+    "text_contrast_rules": "All body text must meet 4.5:1 WCAG against #0A0A0B. Use pure white for headings."
+  },
+  "typography": {
+    "font_families": {
+      "heading": "Cabinet Grotesk",
+      "body": "Satoshi",
+      "mono": "JetBrains Mono"
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-black leading-none",
+      "h2": "text-3xl sm:text-4xl lg:text-5xl tracking-tight font-bold leading-tight",
+      "h3": "text-xl sm:text-2xl font-bold tracking-tight",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed text-secondary",
+      "overline": "text-xs font-mono uppercase tracking-[0.2em] text-accent_primary",
+      "stats": "text-4xl font-mono font-bold text-white"
+    }
+  },
+  "layout_and_spacing": {
+    "container": "w-full max-w-7xl mx-auto px-6 md:px-12",
+    "section_spacing": "py-24 md:py-32",
+    "grid_system": "Use a 12-column grid. The 'Control Room' protocol for data, 'Tetris' for marketing.",
+    "alignment": "Strictly left-aligned for content to maintain the 'Blueprint/Technical' vibe. Center-align only the Hero H1."
+  },
+  "component_strategies": {
+    "navbar": "Crystal Glass: backdrop-blur-2xl bg-black/60, border-b border-white/10. Must contain Waitlist CTA.",
+    "hero_section": "Deep immersive background using the abstract grid image at 20% opacity. High-contrast typography. Use an ASCII-art or retro-tech ticker.",
+    "timeline_container": "border-l border-white/10 ml-4 md:ml-0 md:border-l-0.",
+    "timeline_phase_card": "Grid layout (12 cols). Left column (4 cols): Sticky Phase Title, Date, and Status (Complete/In Progress/Planned). Right column (8 cols): Deep dive into Features, Tech Stack (in mono tags), KPIs, and Risks. Background #121214 with 1px border-white/10.",
+    "tags": "Small pill-shaped tags for tech stack and status. font-mono text-xs border border-white/20 bg-white/5 px-3 py-1.",
+    "buttons": "Sharp corners (rounded-none). Primary: bg-white text-black hover:bg-gray-200. Secondary: transparent border border-white/20 hover:bg-white/10 text-white.",
+    "marquee": "Kinetic Texture style. Massive outline text 'NO-CODE ENGINE' running in background (text-8xl, text-transparent, stroke-white/5)."
+  },
+  "animations": {
+    "scroll": "MANDATORY: Use `lenis` for momentum scrolling to make the site feel premium.",
+    "entrance": "Staggered fade-up using framer-motion (`y: 20, opacity: 0` to `y: 0, opacity: 1`).",
+    "timeline_progress": "A vertical progress line that fills with `accent_primary` as the user scrolls down the roadmap."
+  },
+  "testing": {
+    "attributes": "Every interactive element MUST have a `data-testid` attribute (e.g., `data-testid='waitlist-submit-button'`, `data-testid='phase-2-card'`)."
+  },
+  "assets": {
+    "icons_library": "lucide-react for standard icons, @phosphor-icons/react for duotone technical icons.",
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://images.unsplash.com/photo-1759210358926-4673cc44d35f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGdyaWQlMjBibHVlcHJpbnQlMjBkYXJrfGVufDB8fHx8MTc4MzAzODc0MHww&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract blue grid background. Use heavily darkened (opacity 15-20%) behind the hero text to give a blueprint/technical feel."
+      },
+      {
+        "category": "feature_visual_scripting",
+        "url": "https://images.unsplash.com/photo-1671644315465-08aba45bc314?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwyfHxnYW1lJTIwZW5naW5lJTIwdWklMjBkYXJrfGVufDB8fHx8MTc4MzAzODc0MHww&ixlib=rb-4.1.0&q=85",
+        "description": "Dark technical UI node. Represents the no-code visual scripting aspect of LuaForge."
+      },
+      {
+        "category": "feature_steam_publishing",
+        "url": "https://images.unsplash.com/photo-1760999366610-f83f4a490fd4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwyfHxzdGVhbSUyMGdhbWUlMjBwYyUyMGdhbWluZ3xlbnwwfHx8fDE3ODMwMzg3NDB8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Handheld PC gaming device representing the Steam publishing pipeline."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Initialize standard React + Tailwind + Vite environment. DO NOT use Next.js.",
+    "Install required dependencies: framer-motion, @studio-freight/react-lenis, lucide-react.",
+    "Setup fonts: import Cabinet Grotesk, Satoshi, and JetBrains Mono.",
+    "Build a single-page scrolling roadmap. Ensure the header is sticky.",
+    "The timeline MUST be the core centerpiece. Use an interactive vertical line that acts as a scroll-spy.",
+    "Structure the roadmap into 5 distinct phases: 2024 (Foundation), 2025 (Editor & AI), 2026 (Prototype - CURRENT), 2027 (Steam Pipeline), 2028 (Global Launch).",
+    "Each phase card must show: Timeframe, Title, Status Badge, feature list, stack tags, and a short 'Risks/Goals' section.",
+    "Use Shadcn only where necessary for forms (e.g., Waitlist input). Build layout structure using raw div/sections for maximum creative freedom.",
+    "Never use pure black or grey. Stick to the provided #0A0A0B and #121214."
+  ]
+}

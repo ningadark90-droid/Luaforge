@@ -125,30 +125,11 @@ const Hero = () => {
             data-testid="platform-linux"
             className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-white/85"
           >
-            <svg
-              viewBox="0 0 24 24"
-              className="w-4 h-4"
-              aria-hidden="true"
-            >
-              {/* Iconic penguin — head, body, belly, eyes, beak, feet */}
-              {/* Body */}
-              <ellipse cx="12" cy="14" rx="6.5" ry="7.5" fill="currentColor" />
-              {/* Head */}
-              <circle cx="12" cy="7" r="4.2" fill="currentColor" />
-              {/* Belly */}
-              <ellipse cx="12" cy="15" rx="3.8" ry="5.2" fill="#0a0a0b" />
-              {/* Eyes (white) */}
-              <circle cx="10.3" cy="6.5" r="1.1" fill="#ffffff" />
-              <circle cx="13.7" cy="6.5" r="1.1" fill="#ffffff" />
-              {/* Pupils */}
-              <circle cx="10.5" cy="6.7" r="0.5" fill="#0a0a0b" />
-              <circle cx="13.9" cy="6.7" r="0.5" fill="#0a0a0b" />
-              {/* Beak */}
-              <path d="M10.6 8.4 L12 10 L13.4 8.4 Z" fill="#f5a623" />
-              {/* Feet */}
-              <ellipse cx="9.5" cy="21.5" rx="1.8" ry="0.9" fill="#f5a623" />
-              <ellipse cx="14.5" cy="21.5" rx="1.8" ry="0.9" fill="#f5a623" />
-            </svg>
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/3/35/Tux.svg"
+              alt="Tux, the Linux mascot"
+              className="w-4 h-4 object-contain"
+            />
             Linux
           </span>
           <span
